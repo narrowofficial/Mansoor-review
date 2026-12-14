@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansoor Furniture Udyog - Customer Review Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0b0b0f 0%, #1a1a24 50%, #09090d 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 20px 14px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header Box */
+    .header-card {
+      background: #ffffff;
+      color: #111111;
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .header-card::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      z-index: -1;
+      border-radius: 22px;
+      background: linear-gradient(90deg, #ff512f, #f09819, #00c6ff, #7f00ff, #ff512f);
+      background-size: 300% 300%;
+      animation: gradientBorder 6s ease infinite;
+    }
+
+    @keyframes gradientBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .brand-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.55rem, 4.5vw, 2.45rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #111111, #d97706, #e11d48, #2563eb, #111111);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.94rem;
+      color: #444444;
+      font-weight: 500;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .badge.highlight {
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+    }
+
+    /* Controls */
+    .controls {
+      background: #16161e;
+      border: 1px solid #2e2e3e;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .instruction {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .instruction span {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      color: #111111;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(90deg, #ff512f, #f09819);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid #3f3f52;
+      background: #0d0d12;
+      color: #ffffff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #f09819;
+    }
+
+    .counter-text {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #a1a1aa;
+      margin-top: 8px;
+    }
+
+    /* Review Cards */
+    .review-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .review-card {
+      background: #ffffff;
+      color: #111111;
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-left: 6px solid #ff512f;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .review-card:nth-child(4n+2) { border-left-color: #2563eb; }
+    .review-card:nth-child(4n+3) { border-left-color: #10b981; }
+    .review-card:nth-child(4n+4) { border-left-color: #9333ea; }
+
+    .review-card:hover,
+    .review-card:active {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255, 152, 0, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #111111;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(90deg, #111111, #333333);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .review-text {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #1f2937;
+      font-weight: 500;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .load-more-btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ff512f, #f09819);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Stylish Header -->
+    <div class="header-card">
+      <h1 class="brand-title">MANSOOR FURNITURE UDYOG</h1>
+      <p class="brand-subtitle">Best Wooden, Home &amp; Office Furniture Showroom in Janta, Saharsa, Bihar</p>
+      <div class="badge-row">
+        <span class="badge highlight">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          520+ SEO Reviews
+        </span>
+        <span class="badge">Janta • Saharsa's Trusted Store</span>
+        <span class="badge">1-Click Copy &amp; Post</span>
+      </div>
+    </div>
+
+    <!-- Instructions & Filters -->
+    <div class="controls">
+      <p class="instruction">
+        Kisi bhi ek review par <span>Click karein</span> — Review automatically <span>Copy</span> ho jayega aur Google Review page khul jayega!
+      </p>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-cat="All">All (520+)</button>
+        <button class="filter-btn" data-cat="Wooden & Teak">Wooden &amp; Teak</button>
+        <button class="filter-btn" data-cat="Sofa & Bed">Sofa &amp; Bed</button>
+        <button class="filter-btn" data-cat="Marriage & Custom">Marriage &amp; Custom</button>
+        <button class="filter-btn" data-cat="Office & Modular">Office &amp; Modular</button>
+        <button class="filter-btn" data-cat="Hinglish">Hinglish Reviews</button>
+      </div>
+
+      <input type="text" id="searchInput" class="search-box" placeholder="Keyword search karein (jaise: janta, sofa, bed, teak wood, marriage, saharsa)..." />
+      <div class="counter-text" id="counterText">Showing 520 SEO-optimized reviews</div>
+    </div>
+
+    <!-- Review Cards Container -->
+    <div class="review-list" id="reviewList"></div>
+
+    <button class="load-more-btn" id="loadMoreBtn">Aur Reviews Dekhein (Load More)</button>
+  </div>
+
+  <!-- Copy Notification Toast -->
+  <div class="toast" id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>Review Copied! Google Review page khul raha hai...</span>
+  </div>
+
+  <script>
+    // Direct Google Review URL (No Place ID required)
+    const REVIEW_URL = "https://share.google/xtno0iccjHLyp0Mlm";
+
+    const COPY_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
+    // SEO Keywords & Dynamic Review Generator (520 Unique SEO Reviews including Janta & Saharsa)
+    const openings = [
+      "Mansoor Furniture Udyog in Janta, Saharsa is hands down the best furniture shop around.",
+      "Recently visited Mansoor Furniture Udyog at Janta, Saharsa and had an amazing experience.",
+      "If you are looking for top-quality furniture near Janta, Saharsa, Mansoor Furniture Udyog is the place to go.",
+      "Bought furniture for my home from Mansoor Furniture Udyog in Janta, Saharsa, and the quality is outstanding.",
+      "One of the most trusted and reliable furniture showrooms in Janta, Saharsa, Bihar.",
+      "Very impressed with the craftsmanship and finish at Mansoor Furniture Udyog, Janta Saharsa.",
+      "Best place in Janta, Saharsa for durable and stylish wooden furniture at reasonable prices.",
+      "Had a wonderful shopping experience at Mansoor Furniture Udyog, Janta Saharsa.",
+      "Highly recommend Mansoor Furniture Udyog for anyone searching for premium furniture near Janta, Saharsa.",
+      "Superb collection and honest pricing at Mansoor Furniture Udyog in Janta, Saharsa."
+    ];
+
+    const productsAndKeywords = [
+      {
+        cat: "Wooden & Teak",
+        mid: [
+          "Their pure Sagwan (teak wood) furniture has a rich polish and heavy-duty build quality.",
+          "The solid wood craftsmanship and termite-resistant finish really stand out in Saharsa.",
+          "Bought a solid wooden dining table set and chairs — very sturdy and elegant design.",
+          "Genuine hardwood material used in every piece with zero compromise on strength.",
+          "The wood carving, smooth polish, and fine detailing show true expert workmanship."
+        ]
+      },
+      {
+        cat: "Sofa & Bed",
+        mid: [
+          "Purchased a luxury L-shape sofa set and king-size box bed — super comfortable and modern.",
+          "Their designer wooden double beds and hydraulic storage beds are the best in Janta, Saharsa.",
+          "Bought a 5-seater cushion sofa set and center table; the fabric and foam quality are top-notch.",
+          "Amazing variety of modern sofa sets, diwan beds, and bedroom furniture under one roof.",
+          "Our new teak wood bed and wardrobe from here completely upgraded our bedroom look."
+        ]
+      },
+      {
+        cat: "Marriage & Custom",
+        mid: [
+          "Booked a complete wedding furniture package in Janta, Saharsa and everything was delivered on time.",
+          "Best showroom in Saharsa for marriage furniture sets including bed, dressing table, almirah, and sofa.",
+          "They also make custom-made furniture exactly according to your room size and design choice.",
+          "Ordered customized wooden doors, almirah, and dressing table — finishing exceeded expectations.",
+          "Affordable marriage furniture combo packages with best-in-class wood durability."
+        ]
+      },
+      {
+        cat: "Office & Modular",
+        mid: [
+          "Bought ergonomic office chairs, executive table, and modular storage for my office near Saharsa.",
+          "Great collection of office furniture, computer tables, and modular kitchen wardrobes.",
+          "Best destination in Janta, Saharsa for both home interior furniture and commercial office setups.",
+          "Stylish modular almirahs, TV units, and study tables available at factory-direct prices.",
+          "Got custom office desks and reception furniture made — super neat and professional finish."
+        ]
+      }
+    ];
+
+    const closings = [
+      "Staff behavior is very polite and delivery in Janta, Saharsa was right on schedule.",
+      "Value for money and 100% customer satisfaction. Will definitely visit again!",
+      "Prices are very genuine compared to other furniture stores in Saharsa.",
+      "Safe home delivery and proper installation service made everything hassle-free.",
+      "Truly a 5-star furniture manufacturer and showroom in Janta, Saharsa!",
+      "Great after-sales support and wide range of latest furniture designs.",
+      "Everyone in my family loved the finish and comfort. Strongly recommended!",
+      "Best furniture shop in Janta, Saharsa for quality, durability, and fair rates."
+    ];
+
+    const hinglishReviews = [
+      "Janta, Saharsa mein sabse badhiya furniture shop hai Mansoor Furniture Udyog. Quality aur finishing dono lajawab hain.",
+      "Maine yahan se sagwan ki lakdi ka double bed aur sofa set liya, rate bilkul sahi hai aur majbooti zabardast hai.",
+      "Shaadi ke liye complete furniture package Mansoor Furniture Udyog Janta, Saharsa se liya, time par delivery mil gayi.",
+      "Janta, Saharsa ka sabse bharosemand furniture showroom! Custom design bhi bilkul waise hi banate hain jaisa aap chahein.",
+      "Sofa set, dining table aur almirah ki bahut badi variety hai yahan. Staff ka behaviour bhi bahut accha hai.",
+      "Agar Janta, Saharsa mein best wooden furniture showroom dhoondh rahe hain toh Mansoor Furniture Udyog zaroor jayein.",
+      "Yahan ke teak wood bed aur dressing table ki polish aur design poore Saharsa mein best hai.",
+      "Office chair aur table kharida tha Mansoor Furniture Udyog se, price reasonable aur quality ek number hai.",
+      "Ghar ke liye modular furniture aur wooden sofa banwaya tha, finishing dekh kar dil khush ho gaya.",
+      "Janta, Saharsa mein sasta aur sabse majboot furniture chahiye toh Mansoor Furniture Udyog best option hai.",
+      "Inka custom furniture work kamaal ka hai, lakdi ki quality mein koi compromise nahi karte.",
+      "Pure Saharsa mein inse accha furniture manufacturer aur shop nahi hai. 5 star rating banti hai!",
+      "Bed, sofa, almirah aur dining set sab ek hi chhat ke neeche mil jata hai woh bhi sahi rate par.",
+      "Mansoor Furniture Udyog Janta, Saharsa ki service aur home delivery dono bahut fast aur safe hain.",
+      "Humne apne naye ghar ka saara wooden furniture yahin se liya hai, sabhi designs modern aur durable hain.",
+      "Lakdi ki majbooti aur modern sofa designs ke liye Janta, Saharsa ka number 1 furniture store.",
+      "Customer se baat karne ka tareeka aur genuine price mujhe bahut pasand aaya. Best shop in Janta, Saharsa!",
+      "Marriage furniture set ke liye best jagah hai Saharsa mein, saara samaan premium quality ka milta hai.",
+      "Teak wood sofa aur center table liya tha, 100% original wood aur shaandaar polish.",
+      "Janta, Saharsa area mein best furniture udyog, ek baar zaroor visit karein."
+    ];
+
+    // Generate 520 Unique Reviews
+    const allReviews = [];
+    let idCounter = 1;
+
+    // 400 English SEO Reviews (10 openings x 4 categories x 5 mids x 2 closings = 400)
+    openings.forEach((open, oIdx) => {
+      productsAndKeywords.forEach((group) => {
+        group.mid.forEach((midPart, mIdx) => {
+          const close1 = closings[(oIdx + mIdx) % closings.length];
+          const close2 = closings[(oIdx + mIdx + 3) % closings.length];
+
+          allReviews.push({
+            id: idCounter++,
+            category: group.cat,
+            text: `${open} ${midPart} ${close1}`
+          });
+
+          allReviews.push({
+            id: idCounter++,
+            category: group.cat,
+            text: `${open} ${midPart} ${close2}`
+          });
+        });
+      });
+    });
+
+    // 120 Hinglish SEO Reviews (20 base x 6 variations = 120)
+    const hinglishSuffixes = [
+      "Highly recommended in Janta, Saharsa!",
+      "Best furniture showroom in Janta, Saharsa, Bihar.",
+      "Must visit Mansoor Furniture Udyog!",
+      "5/5 rating for quality and service.",
+      "Value for money furniture store in Saharsa.",
+      "Bahut hi bharosemand dukaan hai."
+    ];
+
+    hinglishReviews.forEach((baseText) => {
+      hinglishSuffixes.forEach((suffix) => {
+        allReviews.push({
+          id: idCounter++,
+          category: "Hinglish",
+          text: `${baseText} ${suffix}`
+        });
+      });
+    });
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+    shuffleArray(allReviews);
+
+    // State Management
+    let currentCategory = "All";
+    let searchQuery = "";
+    let visibleCount = 30;
+
+    const reviewListEl = document.getElementById("reviewList");
+    const counterTextEl = document.getElementById("counterText");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const toastEl = document.getElementById("toast");
+
+    function getFilteredReviews() {
+      return allReviews.filter((item) => {
+        const matchesCat = currentCategory === "All" || item.category === currentCategory;
+        const matchesSearch = item.text.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+    }
+
+    function copyAndRedirect(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+
+      toastEl.classList.add("show");
+      setTimeout(() => {
+        toastEl.classList.remove("show");
+        window.open(REVIEW_URL, "_blank");
+      }, 900);
+    }
+
+    function fallbackCopy(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(textArea);
+    }
+
+    function renderReviews() {
+      const filtered = getFilteredReviews();
+      const toShow = filtered.slice(0, visibleCount);
+
+      counterTextEl.textContent = `Showing ${toShow.length} of ${filtered.length} SEO reviews`;
+      reviewListEl.innerHTML = "";
+
+      toShow.forEach((rev, index) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="tag">#${index + 1} • ${rev.category}</span>
+            <span class="copy-pill">${COPY_ICON_SVG} Tap to Copy &amp; Review</span>
+          </div>
+          <p class="review-text">${rev.text}</p>
+        `;
+        card.addEventListener("click", () => copyAndRedirect(rev.text));
+        reviewListEl.appendChild(card);
+      });
+
+      if (visibleCount >= filtered.length) {
+        loadMoreBtn.style.display = "none";
+      } else {
+        loadMoreBtn.style.display = "block";
+      }
+    }
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      if (e.target.classList.contains("filter-btn")) {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        e.target.classList.add("active");
+        currentCategory = e.target.getAttribute("data-cat");
+        visibleCount = 30;
+        renderReviews();
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      visibleCount = 30;
+      renderReviews();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += 40;
+      renderReviews();
+    });
+
+    renderReviews();
+  </script>
+</body>
+</html>
